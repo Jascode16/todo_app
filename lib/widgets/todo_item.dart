@@ -1,0 +1,66 @@
+import 'package:flutter/material.dart';
+import 'package:to_do/constants/colors.dart';
+import 'package:to_do/model/todo.dart';
+
+class ToDoItem extends StatelessWidget {
+  final ToDo todo;
+  final onToDoChange;
+  final onDeleteItem;
+
+  const ToDoItem({
+    Key? key,
+    required this.todo,
+    required this.onToDoChange,
+    required this.onDeleteItem,
+  }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.only(bottom: 20),
+      child: ListTile(
+        onTap: () {
+          //after taping for this particular item, passes it to the ToDoItem on the screen, which then uses the function
+          onToDoChange(todo);
+        },
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20),
+        ),
+        contentPadding: EdgeInsets.symmetric(vertical: 5, horizontal: 20),
+        tileColor: Colors.white,
+        leading: Icon(
+          //if todo is done check it, else leave it blank
+            todo.isDone? Icons.check_box : Icons.check_box_outline_blank,
+            color: tdBlue,
+        ),
+        title: Text(
+          todo.todoText!,
+          style: TextStyle(
+            fontSize: 16,
+            color: tdBlack,
+            //if todo is done, strike through
+            decoration: todo.isDone? TextDecoration.lineThrough : null,
+          ),
+        ),
+        trailing: Container(
+          padding: EdgeInsets.all(0),
+          margin: EdgeInsets.symmetric(vertical: 8),
+          height: 35,
+          width: 35,
+          decoration: BoxDecoration(
+            color: tdRed,
+            borderRadius: BorderRadius.circular(5),
+          ),
+          child: IconButton(
+            color: Colors.white,
+            iconSize: 18,
+            icon: Icon(Icons.delete),
+            onPressed: () {
+              onDeleteItem(todo.id);
+            },
+          ),
+        ),
+      ),
+    );
+  }
+}
